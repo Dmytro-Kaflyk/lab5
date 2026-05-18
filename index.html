@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager — JSONPlaceholder</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1 class="title">Завдання</h1>
+      </header>
+
+      <main class="main">
+        <section class="toolbar" aria-label="Пошук та фільтри">
+          <label class="search-wrap">
+            <span class="visually-hidden">Пошук за текстом</span>
+            <input
+              type="search"
+              id="search"
+              class="search-input"
+              placeholder="Пошук завдань…"
+              autocomplete="off"
+            />
+          </label>
+          <div class="filters" role="tablist" aria-label="Фільтр за статусом">
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
+              Всі
+            </button>
+            <button type="button" class="filter-btn" data-filter="active" role="tab" aria-selected="false">
+              Активні
+            </button>
+            <button type="button" class="filter-btn" data-filter="completed" role="tab" aria-selected="false">
+              Виконані
+            </button>
+          </div>
+        </section>
+
+        <form class="add-form" id="add-form" aria-label="Додати завдання">
+          <input
+            type="text"
+            id="new-title"
+            class="add-input"
+            placeholder="Нове завдання…"
+            required
+            maxlength="500"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary">Додати</button>
+        </form>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+
+        <div id="loading" class="loading" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Завантаження…</span>
+        </div>
+
+        <ul id="todo-list" class="todo-list" aria-label="Список завдань"></ul>
+
+        <p id="empty" class="empty" hidden>Немає завдань за поточними умовами.</p>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
